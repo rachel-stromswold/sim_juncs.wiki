@@ -26,5 +26,5 @@ The format for specifying a Gaussian envelope is `Gaussian(component, f, w, t_s,
 2. `f` specifies the pulse frequency in ![fs^{-1}](https://latex.codecogs.com/svg.image?\text{fs}^{-1}).
 3. `w` specifies the width of the pulse in fs.
 4. `t_s` the start time for the pulse in f_s. Note that this is not the center of the pulse, but the center translated by `n_w*w` oscillation periods.
-5. `n_w` Since we can't run simulations for indefinite amounts of time, we have to end the simulation at some point. `n_w` specifies the number of standard deviations to include in the envelope. Thus, the simulation is run for ![t_s+w\cdot;n_w\text{ fs}](https://latex.codecogs.com/svg.image?t_s+w\cdot;n_w\text{ fs}).
+5. `n_w` Since we can't run simulations for indefinite amounts of time, we have to end the simulation at some point. `n_w` specifies the number of standard deviations to include in the envelope. Thus, the simulation is run for `t_s+2*n_w*w` fs.
 6. `a`: the amplitude of the pulse. As long as the problem only considers linear materials, this parameter should be set to unity. In this case, the amplitude can be adjusted after running simulations by applying a constant scaling factor.
