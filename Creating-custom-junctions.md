@@ -42,11 +42,14 @@ The following groupings for combinations of objects are available:
 * `difference() { obj1();obj2(); }` Take points from the second object subtracted from the first, i.e. a point is in a `difference` if it is in `obj1` but not `obj2`
  
 ## specifying pulses
-Incident EM pulses are specified inside junction files using `data` blocks. For any EM source, the first option should always be `type=field_source`. The second option should be a list with the name `envelope`, i.e. `envelope = [<envelope type>,<parameters>]`. Currently, the only allowed values for `<envelope_type>` are `"Gaussian"` and `"Continuous"`.
-The format for specifying a Gaussian envelope is `Gaussian(component, f, w, t_s, n_w, a)`. 
+Incident EM pulses are specified inside junction files using `data` blocks. For any EM source, the first option should always be `type=field_source`. Note that the resultant fields actually describe the vector potential, not the electric field. For regions without free charges however, The second option should be a list with the name `envelope`, i.e. `envelope = [<envelope type>,<parameters>]`. Currently, the only allowed values for `<envelope_type>` are `"Gaussian"` and `"Continuous"`.
+The format for specifying a Gaussian envelope is `["Gaussian",component, f, w, t_s, n_w, a]`. 
 1. `component` can be `Ex`, `Ey`, `Ez` for electric fields polarized along the given direction or `Hx`, `Hy`, or `Hz` for magnetic sources. Elliptical polarization can be produced by using a combination of multiple overlapping sources.
 2. `f` specifies the pulse frequency in ![fs^{-1}](https://latex.codecogs.com/svg.image?\text{fs}^{-1}).
-3. `w` specifies the width of the pulse in fs.
+3. `w` specifies the width of the pulse in fs (standard deviations).
 4. `t_s` the start time for the pulse in f_s. Note that this is not the center of the pulse, but the center translated by `n_w*w` oscillation periods.
 5. `n_w` Since we can't run simulations for indefinite amounts of time, we have to end the simulation at some point. `n_w` specifies the number of standard deviations to include in the envelope. Thus, the simulation is run for `t_s+2*n_w*w` fs.
 6. `a`: the amplitude of the pulse. As long as the problem only considers linear materials, this parameter should be set to unity. In this case, the amplitude can be adjusted after running simulations by applying a constant scaling factor.
+Thus, if `envelope = ["Gaussian","Ex",f,w,t_s,n_w,a]` is supplied then the time dependence for `Ex` at the location of the source is given by:
+
+![r.n<o](https://latex.codecogs.com/svg.image?E_x )
