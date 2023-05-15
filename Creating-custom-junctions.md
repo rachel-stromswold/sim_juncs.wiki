@@ -42,14 +42,21 @@ The following groupings for combinations of objects are available:
 * `difference() { obj1();obj2(); }` Take points from the second object subtracted from the first, i.e. a point is in a `difference` if it is in `obj1` but not `obj2`
  
 ## specifying pulses
-Incident EM pulses are specified inside junction files using `data` blocks. For any EM source, the first option should always be `type=field_source`. Note that the resultant fields actually describe the vector potential, not the electric field. For regions without free charges however, The second option should be a list with the name `envelope`, i.e. `envelope = [<envelope type>,<parameters>]`. Currently, the only allowed values for `<envelope_type>` are `"Gaussian"` and `"Continuous"`.
-The format for specifying a Gaussian envelope is `["Gaussian",component, f, w, t_s, n_w, a]`. 
-1. `component` can be `Ex`, `Ey`, `Ez` for electric fields polarized along the given direction or `Hx`, `Hy`, or `Hz` for magnetic sources. Elliptical polarization can be produced by using a combination of multiple overlapping sources.
-2. `f` specifies the pulse frequency in ![fs^{-1}](https://latex.codecogs.com/svg.image?\text{fs}^{-1}).
-3. `w` specifies the width of the pulse in fs (standard deviations).
-4. `t_s` the start time for the pulse in f_s. Note that this is not the center of the pulse, but the center translated by `n_w*w` oscillation periods.
-5. `n_w` Since we can't run simulations for indefinite amounts of time, we have to end the simulation at some point. `n_w` specifies the number of standard deviations to include in the envelope. Thus, the simulation is run for `t_s+2*n_w*w` fs.
-6. `a`: the amplitude of the pulse. As long as the problem only considers linear materials, this parameter should be set to unity. In this case, the amplitude can be adjusted after running simulations by applying a constant scaling factor.
-Thus, if `envelope = ["Gaussian","Ex",f,w,t_s,n_w,a]` is supplied then the time dependence for `Ex` at the location of the source is given by:
+Incident EM pulses are specified inside junction files using data blocks. Currently, there are two types of field source available, `Gaussian_source`, and `CW_source` which describe a Gaussian envelope and continuous wave respectively. `Gaussian_source` requires 6 arguments and has a call signature `Gaussian_source(component, wavelength, amplitude, width, phase, region)`.
+1. `component` can be `"Ex"`, `"Ey"`, `"Ez"` for electric fields polarized along the given direction or `"Hx"`, `"Hy"`, or `"Hz"` for magnetic sources. Elliptical polarization can be produced by using a combination of multiple overlapping sources.
+2. `wavelength` specifies the pulse wavelength in um.
+3. `amplitude` specifies the amplitude of the pulse (in arbitrary units).
+4. `width` specifies the width of the pulse in fs (the standard deviation).
+5. `phase` specifies the Carrier-Envelope-Phase (CEP) of the pulse.
+6. `geometry` specifies the region in which the source is produced. This always is the last argument (even if named arguments were supplied) it be a type `Box`.
+Optional arguments:
+7. `start_time` the start time for the pulse in f_s. Note that this is not the center of the pulse, but the center translated by `n_w*w` oscillation periods.
+8. `cutoff` Since we can't run simulations for indefinite amounts of time, we have to end the simulation at some point. `cutoff` specifies the number of standard deviations to include in the envelope. Thus, the simulation is run for `start_time+2*cutoff*width` fs.
 
-![r.n<o](https://latex.codecogs.com/svg.image?E_x )
+The format for `CW_source` is `CW_source(component, wavelength, amplitude, start_time, end_time, geometry)`:
+1. `component` can be `"Ex"`, `"Ey"`, `"Ez"` for electric fields polarized along the given direction or `"Hx"`, `"Hy"`, or `"Hz"` for magnetic sources. Elliptical polarization can be produced by using a combination of multiple overlapping sources.
+2. `wavelength` specifies the pulse wavelength in um.
+3. `amplitude` specifies the amplitude of the pulse (in arbitrary units).
+4. `start_time` specifies the starting time in fs.
+5. `end_time` specifies the starting time in fs.
+6. `geometry` specifies the region in which the source is produced. This always is the last argument (even if named arguments were supplied) it be a type `Box`.
